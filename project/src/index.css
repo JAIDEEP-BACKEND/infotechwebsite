@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom animations and effects using the new theme colors */
+@keyframes neonGlow {
+  0% {
+    opacity: 0;
+    text-shadow: none;
+  }
+  50% {
+    opacity: 0.5;
+    text-shadow: 0 0 10px theme('colors.accent'), 0 0 20px theme('colors.accent'), 0 0 30px theme('colors.accent');
+  }
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 5px theme('colors.accent'), 0 0 10px theme('colors.accent'), 0 0 15px theme('colors.accent');
+  }
+}
+
+@keyframes liquidReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+    clip-path: circle(0% at 50% 50%);
+  }
+  50% {
+    opacity: 0.7;
+    clip-path: circle(30% at 50% 50%);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    clip-path: circle(100% at 50% 50%);
+  }
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Liquid reveal animation */
+.liquid-reveal {
+  animation: liquidReveal 0.8s ease-out forwards;
+}
+
+/* Glowing text */
+.glowing-text {
+  text-shadow: 0 0 10px theme('colors.accent'), 0 0 20px theme('colors.accent'), 0 0 30px theme('colors.accent');
+}
+
+/* Floating orbs */
+.floating-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, theme('colors.accent/0.2') 0%, theme('colors.accent/0.1') 50%, transparent 100%);
+  animation: float 6s ease-in-out infinite;
+}
+
+.orb-1 {
+  width: 200px;
+  height: 200px;
+  top: 10%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 150px;
+  height: 150px;
+  top: 60%;
+  right: 10%;
+  animation-delay: 2s;
+}
+
+.orb-3 {
+  width: 100px;
+  height: 100px;
+  bottom: 20%;
+  left: 50%;
+  animation-delay: 4s;
+}
+
+/* Pulse dot */
+.pulse-dot {
+  animation: pulse 2s infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: theme('colors.surface');
+}
+
+::-webkit-scrollbar-thumb {
+  background: theme('colors.accent');
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: theme('colors.primary');
+}
+
+/* Line clamp utility */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Focus styles */
+input:focus, textarea:focus, select:focus {
+  box-shadow: 0 0 0 3px theme('colors.accent/0.2');
+}
+
+/* Button hover effects */
+button:hover {
+  transform: translateY(-1px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .floating-orb {
+    display: none;
+  }
+  
+  .glowing-text {
+    text-shadow: 0 0 5px theme('colors.accent'), 0 0 10px theme('colors.accent'), 0 0 15px theme('colors.accent');
+  }
+}
+
+/* Dark mode optimizations */
+@media (prefers-color-scheme: dark) {
+  * {
+    scrollbar-color: theme('colors.accent') theme('colors.surface');
+  }
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
