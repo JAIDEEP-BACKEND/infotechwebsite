@@ -68,39 +68,40 @@ def draw_spiderman():
     # B. Draw the connecting web arcs
     radii = [40, 80, 120, 160, 200]
     for radius in radii:
-        # Go to the starting point of the circle arc
         t.penup()
+        # Go to the starting point on the first spoke for this radius
         start_angle_rad = math.radians(spoke_angles[0])
         start_x = center_x + radius * math.cos(start_angle_rad)
         start_y = center_y + radius * math.sin(start_angle_rad)
         t.goto(start_x, start_y)
         t.pendown()
         
-        # Draw small arcs between each spoke
+        # Draw curved arcs between each spoke
         for i in range(len(spoke_angles)):
-            angle1_rad = math.radians(spoke_angles[i])
+            # Calculate the end point of the current arc on the next spoke
             angle2_rad = math.radians(spoke_angles[(i + 1) % len(spoke_angles)])
-
-            p1_x = center_x + radius * math.cos(angle1_rad)
-            p1_y = center_y + radius * math.sin(angle1_rad)
-            
             p2_x = center_x + radius * math.cos(angle2_rad)
             p2_y = center_y + radius * math.sin(angle2_rad)
 
-            # Point towards the next point on the circle
-            heading = t.towards(p2_x, p2_y)
-            # Calculate distance to create the arc
+            # Calculate the distance (chord length) to the next point
             distance = t.distance(p2_x, p2_y)
 
-            # Turn slightly to create the "sagging" web effect
+            # Point towards the next point and turn to create the curve
+            heading = t.towards(p2_x, p2_y)
             t.setheading(heading)
-            t.right(30) 
-            t.forward(distance * 1.15)
-            
-            # Go to the next point to start the next arc correctly
-            t.penup()
-            t.goto(p2_x, p2_y)
-            t.pendown()
+            # The angle of the turn determines the sag of the web.
+            # A 90-degree turn would make a semicircle; we want less than that.
+            turn_angle_degrees = 55
+            t.right(turn_angle_degrees)
+
+            # Based on the chord length (distance) and turn angle, calculate
+            # the radius and extent of the arc needed to connect the points.
+            turn_angle_rad = math.radians(turn_angle_degrees)
+            arc_radius = distance / (2 * math.sin(turn_angle_rad))
+            arc_angle = 2 * turn_angle_degrees
+
+            # Draw the curved arc. This should land precisely on the next point.
+            t.circle(arc_radius, arc_angle)
 
     # --- Finish ---
     screen.exitonclick()
